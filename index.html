@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love For You ❤️</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      background: #fffdfd;
+      font-family: "Comic Sans MS", cursive;
+    }
+
+    .scene {
+      position: relative;
+      width: 500px;
+      height: 400px;
+    }
+
+    /* karakter lucu */
+    .character {
+      position: absolute;
+      bottom: 50px;
+      left: -20px;
+      font-size: 60px;
+      animation: bounce 1s infinite alternate;
+    }
+
+    .speech {
+      position: absolute;
+      left: 60px;
+      top: 130px;
+      font-size: 20px;
+      color: #ff6699;
+      opacity: 0;
+      animation: appear 1.5s forwards;
+      animation-delay: 1s;
+    }
+
+    /* container love */
+    .container {
+      position: absolute;
+      right: 40px;
+      top: 30px;
+      width: 350px;
+      height: 350px;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: url('https://cdn-icons-png.flaticon.com/512/833/833472.png') no-repeat center/contain;
+      opacity: 0;
+      transform: scale(0);
+      animation: pop 0.6s forwards;
+    }
+
+    h2 {
+      margin-top: 20px;
+      color: #e60073;
+      font-size: 28px;
+      animation: fadein 2s forwards;
+      opacity: 0;
+      animation-delay: 3s;
+    }
+
+    /* animasi */
+    @keyframes pop {
+      0% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadein {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="character">😊</div>
+    <div class="speech">biu~ 💘</div>
+    <div class="container" id="love"></div>
+  </div>
+  <h2>I Love You ❤️</h2>
+
+  <script>
+    const love = document.getElementById("love");
+
+    // pola hati
+    const heartPattern = [
+      "00111100111100",
+      "01111111111110",
+      "11111111111111",
+      "11111111111111",
+      "11111111111111",
+      "01111111111110",
+      "00111111111100",
+      "00011111111000",
+      "00001111110000",
+      "00000111100000",
+      "00000011000000"
+    ];
+
+    let delay = 1.5; // mulai setelah "biu"
+
+    heartPattern.forEach((row, y) => {
+      [...row].forEach((cell, x) => {
+        if (cell === "1") {
+          const div = document.createElement("div");
+          div.className = "heart";
+          div.style.left = `${x * 25}px`;
+          div.style.top = `${y * 25}px`;
+          div.style.animationDelay = `${delay}s`;
+          love.appendChild(div);
+          delay += 0.05;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
